@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>SPL Quiz</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      width: 260px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2 id="soru"></h2>
+
+<button id="b0" onclick="cevapla(0)"></button>
+<button id="b1" onclick="cevapla(1)"></button>
+<button id="b2" onclick="cevapla(2)"></button>
+<button id="b3" onclick="cevapla(3)"></button>
+
+<p id="sonuc"></p>
+<p id="sayac">Doğru: 0 | Yanlış: 0</p>
+
+<script>
+// ================= SORULAR =================
+let sorular = [
+  {
+    soru: "SPL ne demektir?",
+    cevaplar: [
+      "Spor Programı",
+      "Sermaye Piyasası Lisanslama",
+      "Sigorta",
+      "Sosyal Platform"
+    ],
+    dogru: 1
+  },
+  {
+    soru: "Hisse senedi nedir?",
+    cevaplar: [
+      "Borç senedi",
+      "Ortaklık payı",
+      "Faiz aracı",
+      "Kredi belgesi"
+    ],
+    dogru: 1
+  },
+  {
+    soru: "Tahvil nedir?",
+    cevaplar: [
+      "Ortaklık belgesi",
+      "Borçlanma aracı",
+      "Hisse",
+      "Faizsiz yatırım"
+    ],
+    dogru: 1
+  }
+];
+
+// ============== SORU KARIŞTIRMA ==============
+function karistir(dizi) {
+  for (let i = dizi.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [dizi[i], dizi[j]] = [dizi[j], dizi[i]];
+  }
+}
+
+// ============== DEĞİŞKENLER ==================
+let index = 0;
+let dogruSayisi = 0;
+let yanlisSayisi = 0;
+
+// ============== SORU YÜKLE ===================
+function yukle() {
+  document.getElementById("soru").innerText = sorular[index].soru;
+  document.getElementById("b0").innerText = sorular[index].cevaplar[0];
+  document.getElementById("b1").innerText = sorular[index].cevaplar[1];
+  document.getElementById("b2").innerText = sorular[index].cevaplar[2];
+  document.getElementById("b3").innerText = sorular[index].cevaplar[3];
+  document.getElementById("sonuc").innerText = "";
+}
+
+// ============== CEVAPLA ======================
+function cevapla(secim) {
+  if (secim === sorular[index].dogru) {
+    dogruSayisi++;
+    document.getElementById("sonuc").innerText = "✅ Doğru";
+  } else {
+    yanlisSayisi++;
+    document.getElementById("sonuc").innerText = "❌ Yanlış";
+  }
+
+  document.getElementById("sayac").innerText =
+    "Doğru: " + dogruSayisi + " | Yanlış: " + yanlisSayisi;
+
+  setTimeout(() => {
+    index++;
+    if (index < sorular.length) {
+      yukle();
+    } else {
+      document.getElementById("soru").innerText = "🎉 Quiz Bitti";
+      document.getElementById("sonuc").innerText =
+        "Toplam Doğru: " + dogruSayisi + 
+        " | Toplam Yanlış: " + yanlisSayisi;
+
+      document.getElementById("b0").style.display = "none";
+      document.getElementById("b1").style.display = "none";
+      document.getElementById("b2").style.display = "none";
+      document.getElementById("b3").style.display = "none";
+    }
+  }, 700);
+}
+
+// ============== BAŞLAT =======================
+karistir(sorular);
+yukle();
+</script>
+
+</body>
+</html>
